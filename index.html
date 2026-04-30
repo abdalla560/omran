@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>محراب الحرية | عودة للبناء</title>
+    <title>صديقي</title>
     <style>
         :root {
             --primary: #1a5f7a;
@@ -13,6 +12,9 @@
             --text: #2c3e50;
             --white: #ffffff;
             --accent: #eb455f;
+            --light-bg: #f8fafc;
+            --success: #10b981;
+            --orange: #f59e0b;
         }
 
         body {
@@ -20,204 +22,379 @@
             background-color: var(--bg);
             color: var(--text);
             margin: 0;
+            padding-bottom: 80px;
             line-height: 1.6;
+        }
+
+        .page {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.3s ease-in-out;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .header {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white;
-            padding: 40px 20px;
+            padding: 20px;
             text-align: center;
-            border-bottom-left-radius: 50px;
-            border-bottom-right-radius: 50px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-
-        .date-display {
-            font-size: 1.1rem;
-            margin-top: 10px;
-            opacity: 0.9;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: -30px auto 40px;
-            padding: 0 20px;
-        }
-
-        .main-card {
-            background: var(--white);
-            border-radius: 20px;
-            padding: 30px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            margin-bottom: 25px;
-        }
-
-        #counter {
-            font-size: 3rem;
-            font-weight: 800;
-            color: var(--primary);
-            margin: 20px 0;
-            direction: ltr;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .card {
             background: var(--white);
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            border-right: 5px solid var(--secondary);
-        }
-
-        h3 { color: var(--primary); margin-top: 0; }
-
-        .story-box {
-            background: #fffbeb;
+            border-radius: 20px;
             padding: 20px;
-            border-radius: 10px;
-            border: 1px dashed #d97706;
-            min-height: 150px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
         }
+
+        #counter {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-align: center;
+            direction: ltr;
+        }
+
+        .prayer-times-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .time-slot {
+            background: var(--light-bg);
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .time-slot b { font-size: 1.1rem; color: var(--primary); }
+
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: #94a3b8;
+            cursor: pointer;
+            flex: 1;
+            font-size: 0.7rem;
+        }
+
+        .nav-item.active { color: var(--primary); font-weight: bold; }
+        .nav-item i { display: block; font-size: 1.3rem; margin-bottom: 4px; }
 
         .btn {
             background: var(--primary);
             color: white;
             border: none;
-            padding: 12px 25px;
-            border-radius: 8px;
+            padding: 12px;
+            border-radius: 12px;
             cursor: pointer;
-            transition: 0.3s;
+            width: 100%;
             font-weight: bold;
+            transition: 0.2s;
         }
 
-        .btn:hover { background: var(--secondary); }
-
-        .btn-reset {
-            background: transparent;
-            color: #999;
-            font-size: 0.8rem;
-            margin-top: 15px;
-            text-decoration: underline;
+        .scroll-box {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #cbd5e1;
         }
 
-        @media (max-width: 600px) {
-            .grid { grid-template-columns: 1fr; }
-            #counter { font-size: 2rem; }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            box-sizing: border-box;
+        }
+
+        .prayer-chip {
+            background: #eee;
+            padding: 12px 5px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+
+        .prayer-chip.done { background: var(--success); color: white; }
+
+        .dhikr-text {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-right: 4px solid var(--secondary);
+            font-size: 1.1rem;
         }
     </style>
 </head>
 <body>
 
 <div class="header">
-    <h1>محراب الحرية 🛡️</h1>
-    <div id="full-date" class="date-display"></div>
+    <h1 id="page-title" style="margin:0; font-size: 1.4rem;">محراب الحرية 🛡️</h1>
+    <div id="full-date" style="font-size: 0.8rem; opacity: 0.9; margin-top:5px;"></div>
 </div>
 
-<div class="container">
-    <div class="main-card">
-        <h3>أنت منتصر ومستمر منذ:</h3>
+<div id="home-page" class="page active">
+    <div class="card">
+        <h3 style="text-align: center; margin-top:0;">عداد الانتصار 🔥</h3>
         <div id="counter">جاري الحساب...</div>
-        <p style="color: #666;">"إن الله لا يغير ما بقوم حتى يغيروا ما بأنفسهم"</p>
-        <button class="btn-reset" onclick="resetCounter()">إعادة ضبط (بداية جديدة)</button>
-    </div>
-
-    <div class="grid">
-        <div class="card" style="grid-column: 1 / -1;">
-            <h3>📖 نور من التاريخ (قصة ملهمة)</h3>
-            <div class="story-box" id="story-display"></div>
-            <button class="btn" style="margin-top: 15px;" onclick="generateStory()">قصة أخرى</button>
-        </div>
-
-        <div class="card">
-            <h3>🔥 رسالة لك الآن</h3>
-            <p id="motivational-msg" style="font-style: italic; font-weight: bold;"></p>
-        </div>
-
-        <div class="card">
-            <h3>✅ حصن يومك</h3>
-            <div style="text-align: right;">
-                <input type="checkbox"> الالتزام بالصلوات الخمس<br>
-                <input type="checkbox"> ورد قرآني بسيط<br>
-                <input type="checkbox"> تمرين رياضي سريع<br>
-                <input type="checkbox"> القراءة لمدة 10 دقائق
-            </div>
+        <div style="display: flex; gap: 10px; margin-top: 15px;">
+            <button class="btn" style="background: var(--accent);" onclick="resetCounter()">تصفير</button>
+            <button class="btn" onclick="editCounter()">تعديل</button>
         </div>
     </div>
+
+    <div class="card">
+        <h3 style="margin-top:0;">🕒 مواقيت الصلاة</h3>
+        <div class="prayer-times-grid">
+            <div class="time-slot"><span>الفجر</span><b id="t-fajr">--:--</b></div>
+            <div class="time-slot"><span>الظهر</span><b id="t-dhuhr">--:--</b></div>
+            <div class="time-slot"><span>العصر</span><b id="t-asr">--:--</b></div>
+            <div class="time-slot"><span>المغرب</span><b id="t-maghrib">--:--</b></div>
+            <div class="time-slot"><span>العشاء</span><b id="t-isha">--:--</b></div>
+            <div class="time-slot" style="background: var(--primary); color: white;"><span>الآن</span><b id="t-next" style="color:white">...</b></div>
+        </div>
+        <p id="loc-status" style="font-size: 0.7rem; text-align: center; color: #666; margin-top: 10px;">جاري التحديث...</p>
+    </div>
+
+    <div class="card">
+        <h3 style="margin-top:0;">🕌 تتبع الصلوات</h3>
+        <div class="prayer-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px;">
+            <div class="prayer-chip" onclick="togglePrayer(this, 'fajr')">الفجر</div>
+            <div class="prayer-chip" onclick="togglePrayer(this, 'dhuhr')">الظهر</div>
+            <div class="prayer-chip" onclick="togglePrayer(this, 'asr')">العصر</div>
+            <div class="prayer-chip" onclick="togglePrayer(this, 'maghrib')">المغرب</div>
+            <div class="prayer-chip" onclick="togglePrayer(this, 'isha')">العشاء</div>
+        </div>
+    </div>
+</div>
+
+<div id="quran-page" class="page">
+    <div class="card">
+        <h3>📍 أين توقفت؟ (متتبع القراءة)</h3>
+        <div style="display: flex; gap: 10px;">
+            <input type="text" id="last-surah" placeholder="اسم السورة" oninput="saveProgress()">
+            <input type="number" id="last-ayah" placeholder="رقم الآية" oninput="saveProgress()">
+        </div>
+        <p style="font-size: 0.8rem; color: var(--secondary);">سيتم حفظ تقدمك تلقائياً عند الكتابة.</p>
+    </div>
+    <div class="card">
+        <h3>📖 المصحف الإلكتروني</h3>
+        <select id="surah-select" onchange="loadSurah(this.value)">
+            <option>اختر السورة...</option>
+        </select>
+        <div id="quran-display" class="scroll-box" style="font-size: 1.4rem; text-align: center; line-height: 2.5;">
+            "وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا"
+        </div>
+    </div>
+</div>
+
+<div id="fitness-page" class="page">
+    <div class="card">
+        <h3>⚖️ حاسبة السعرات</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <input type="number" id="fit-weight" placeholder="الوزن">
+            <input type="number" id="fit-height" placeholder="الطول">
+            <input type="number" id="fit-age" placeholder="العمر">
+            <select id="fit-gender"><option value="male">ذكر</option><option value="female">أنثى</option></select>
+        </div>
+        <button class="btn" onclick="calculateCals()" style="background: var(--secondary);">احسب</button>
+        <div id="fit-result" style="display:none; text-align:center; margin-top:10px; background:var(--primary); color:white; padding:10px; border-radius:10px;"></div>
+    </div>
+    <div class="card">
+        <h3>💪 تمرين الجسم كامل</h3>
+        <div id="workout-display" style="background: #f0fdf4; padding: 15px; border-radius: 12px; border: 1px solid #bbf7d0;">انقر للحصول على تمرين اليوم...</div>
+        <button class="btn" onclick="generateWorkout()" style="margin-top:10px;">تمرين جديد</button>
+    </div>
+</div>
+
+<div id="dhikr-page" class="page">
+    <div class="card">
+        <h3>✨ حصن المسلم الكامل</h3>
+        <div class="scroll-box" style="max-height: 600px;">
+            <details>
+                <summary><b>☀️ أذكار الصباح</b></summary>
+                <div class="dhikr-text">آية الكرسي: أَعُوذُ بِاللهِ مِنَ الشَّيْطَانِ الرَّجِيمِ (اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...)</div>
+                <div class="dhikr-text">سورة الإخلاص والمعوذتين (3 مرات).</div>
+                <div class="dhikr-text">أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.</div>
+                <div class="dhikr-text">اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.</div>
+                <div class="dhikr-text">سيد الاستغفار: اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك...</div>
+            </details>
+            <hr>
+            <details>
+                <summary><b>🌙 أذكار المساء</b></summary>
+                <div class="dhikr-text">أمسينا وأمسى الملك لله، والحمد لله...</div>
+                <div class="dhikr-text">اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.</div>
+                <div class="dhikr-text">أعوذ بكلمات الله التامات من شر ما خلق (3 مرات).</div>
+            </details>
+            <hr>
+            <details>
+                <summary><b>🕌 الأذكار بعد الصلاة</b></summary>
+                <div class="dhikr-text">أستغفر الله (3) اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام.</div>
+                <div class="dhikr-text">سبحان الله (33)، الحمد لله (33)، الله أكبر (33).</div>
+            </details>
+            <hr>
+            <details>
+                <summary><b>😴 أذكار النوم</b></summary>
+                <div class="dhikr-text">باسمك ربي وضعت جنبي وبك أرفعه...</div>
+                <div class="dhikr-text">اللهم قني عذابك يوم تبعث عبادك.</div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div id="plan-page" class="page">
+    <div class="card">
+        <h3>📅 المهام اليومية</h3>
+        <input type="text" id="task-name" placeholder="المهمة">
+        <select id="task-type"><option>مذاكرة</option><option>تمرين</option><option>أخرى</option></select>
+        <input type="time" id="start-time">
+        <button class="btn" onclick="addTask()">إضافة</button>
+    </div>
+    <div id="tasks-list"></div>
+</div>
+
+<div class="nav-bar">
+    <div class="nav-item active" onclick="switchPage('home-page', this, 'محراب الحرية 🛡️')"><i>🏠</i>الرئيسية</div>
+    <div class="nav-item" onclick="switchPage('quran-page', this, 'القرآن الكريم')"><i>📖</i>القرآن</div>
+    <div class="nav-item" onclick="switchPage('fitness-page', this, 'رشاقة وصحة')"><i>🏃‍♂️</i>رشاقة</div>
+    <div class="nav-item" onclick="switchPage('dhikr-page', this, 'حصن المسلم')"><i>✨</i>الأذكار</div>
+    <div class="nav-item" onclick="switchPage('plan-page', this, 'الخطة والمهام')"><i>📅</i>الخطة</div>
 </div>
 
 <script>
-    // 1. إدارة التاريخ والوقت
-    function updateDateTime() {
+    function switchPage(pageId, el, title) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        el.classList.add('active');
+        document.getElementById('page-title').innerText = title;
+        window.scrollTo(0,0);
+    }
+
+    // العداد
+    let startTime = localStorage.getItem('recoveryStart') || new Date().getTime();
+    function updateClock() {
         const now = new Date();
-        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        document.getElementById('full-date').innerText = now.toLocaleDateString('ar-EG', options);
+        document.getElementById('full-date').innerText = now.toLocaleDateString('ar-EG', {weekday:'long', day:'numeric', month:'long'});
+        const diff = now.getTime() - startTime;
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        document.getElementById('counter').innerText = `${d} يوم و ${h}:${m}:${s}`;
+    }
+    function resetCounter() { if(confirm("بدء من جديد؟")) { startTime = new Date().getTime(); localStorage.setItem('recoveryStart', startTime); } }
+    function editCounter() { let days = prompt("عدد الأيام؟"); if(days) { startTime = new Date().getTime() - (days * 86400000); localStorage.setItem('recoveryStart', startTime); } }
+
+    // متتبع القرآن
+    function saveProgress() {
+        localStorage.setItem('quran_surah', document.getElementById('last-surah').value);
+        localStorage.setItem('quran_ayah', document.getElementById('last-ayah').value);
+    }
+    document.getElementById('last-surah').value = localStorage.getItem('quran_surah') || "";
+    document.getElementById('last-ayah').value = localStorage.getItem('quran_ayah') || "";
+
+    async function getPrayerTimes() {
+        navigator.geolocation.getCurrentPosition(async (pos) => {
+            const {latitude, longitude} = pos.coords;
+            const res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${latitude}&longitude=${longitude}&method=5`);
+            const json = await res.json();
+            const t = json.data.timings;
+            document.getElementById('t-fajr').innerText = t.Fajr;
+            document.getElementById('t-dhuhr').innerText = t.Dhuhr;
+            document.getElementById('t-asr').innerText = t.Asr;
+            document.getElementById('t-maghrib').innerText = t.Maghrib;
+            document.getElementById('t-isha').innerText = t.Isha;
+            document.getElementById('loc-status').innerText = "تم تحديث المواقيت.";
+        });
     }
 
-    // 2. إدارة العداد (Storage)
-    let startTime = localStorage.getItem('recoveryStart');
-    if (!startTime) {
-        startTime = new Date().getTime();
-        localStorage.setItem('recoveryStart', startTime);
+    function calculateCals() {
+        const w = document.getElementById('fit-weight').value;
+        const h = document.getElementById('fit-height').value;
+        const a = document.getElementById('fit-age').value;
+        const g = document.getElementById('fit-gender').value;
+        if(!w || !h || !a) return;
+        let bmr = (g === 'male') ? (10 * w) + (6.25 * h) - (5 * a) + 5 : (10 * w) + (6.25 * h) - (5 * a) - 161;
+        document.getElementById('fit-result').style.display = 'block';
+        document.getElementById('fit-result').innerText = `سعراتك: ${Math.round(bmr)}`;
     }
 
-    function calculateTime() {
-        const now = new Date().getTime();
-        const diff = now - startTime;
-
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-        document.getElementById('counter').innerText = 
-            `${days} يوم و ${hours}:${minutes}:${seconds}`;
-    }
-
-    function resetCounter() {
-        if(confirm("هل أنت متأكد من إعادة البداية؟ تذكر أن السقوط ليس نهاية الطريق، بل البقاء أرضاً هو الفشل.")) {
-            startTime = new Date().getTime();
-            localStorage.setItem('recoveryStart', startTime);
-        }
-    }
-
-    // 3. قاعدة بيانات القصص والرسائل
-    const stories = [
-        { title: "يوسف عليه السلام", content: "استحضر عظمة نبي الله يوسف عندما غلقت الأبواب وقالت له 'هيت لك'، فقال 'معاذ الله'. تذكر أن الله يرى برهانك في الخفاء وسيعوضك عزة وملكاً." },
-        { title: "عكرمة بن أبي جهل", content: "هرب من الإسلام طويلاً، لكنه عندما عاد، عاد بطلاً مجاهداً حتى نال الشهادة. الماضي لا يحدد من أنت، توبتك اليوم هي التي تحدد." },
-        { title: "سيدنا أيوب عليه السلام", content: "صبر على البلاء لسنوات طوال حتى كشف الله ضره. صبرك على رغبتك الآن هو نوع من الجهاد الذي يرفع درجاتك." },
-        { title: "الصحابي الذي أخطأ", content: "جاء رجل للنبي ﷺ يعترف بخطأ، فأنزل الله 'إن الحسنات يذهبن السيئات'. لا تجعل الذنب يحطمك، بل اجعله وقوداً لزيادة الطاعات." }
+    const workouts = [
+        { name: "سكوات (Squats)", desc: "4 مجموعات × 15 تكرار. لتقوية الأرجل والجسم السفلي." },
+        { name: "ضغط (Push-ups)", desc: "3 مجموعات × 12 تكرار. لتقوية الصدر والذراعين." },
+        { name: "بلانك (Plank)", desc: "ثبات 30 ثانية × 3 مرات. لتقوية عضلات البطن." }
     ];
-
-    const messages = [
-        "أنت أقوى من مجرد دافع كيميائي لحظي في دماغك.",
-        "اللذة تحضر ثواني، لكن العزة بالانتصار تدوم شهوراً.",
-        "تخيل شكلك وأنت فخور بنفسك غداً صباحاً لأنك لم تستسلم.",
-        "الله يحب التوابين، كن منهم ولا تمل من المحاولة."
-    ];
-
-    function generateStory() {
-        const story = stories[Math.floor(Math.random() * stories.length)];
-        document.getElementById('story-display').innerHTML = `<strong>${story.title}:</strong><br>${story.content}`;
+    function generateWorkout() {
+        const w = workouts[Math.floor(Math.random() * workouts.length)];
+        document.getElementById('workout-display').innerHTML = `<b>${w.name}</b><br>${w.desc}`;
     }
 
-    function generateMsg() {
-        document.getElementById('motivational-msg').innerText = messages[Math.floor(Math.random() * messages.length)];
+    function togglePrayer(el, id) {
+        let p = JSON.parse(localStorage.getItem('p_tracker')) || {};
+        p[id] = !p[id]; localStorage.setItem('p_tracker', JSON.stringify(p)); renderPrayers();
+    }
+    function renderPrayers() {
+        let p = JSON.parse(localStorage.getItem('p_tracker')) || {};
+        const ids = ['fajr','dhuhr','asr','maghrib','isha'];
+        document.querySelectorAll('.prayer-chip').forEach((c, i) => {
+            if(p[ids[i]]) c.classList.add('done'); else c.classList.remove('done');
+        });
     }
 
-    // تشغيل كل شيء
-    updateDateTime();
-    generateStory();
-    generateMsg();
-    setInterval(calculateTime, 1000);
-    setInterval(updateDateTime, 60000); // تحديث التاريخ كل دقيقة
+    async function initQuran() {
+        const res = await fetch('https://api.alquran.cloud/v1/surah');
+        const data = await res.json();
+        const sel = document.getElementById('surah-select');
+        data.data.forEach(s => sel.innerHTML += `<option value="${s.number}">${s.name}</option>`);
+    }
+
+    async function loadSurah(n) {
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`);
+        const json = await res.json();
+        document.getElementById('quran-display').innerHTML = json.data.ayahs.map(a => `${a.text} ﴿${a.numberInSurah}﴾`).join(' ');
+    }
+
+    setInterval(updateClock, 1000);
+    getPrayerTimes();
+    initQuran();
+    renderPrayers();
 </script>
-
 </body>
 </html>
